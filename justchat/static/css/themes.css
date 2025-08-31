@@ -1,0 +1,437 @@
+/**
+ * themes.css - Sistema de temas claro y oscuro
+ * 
+ * Define las variables CSS para tema oscuro y las transiciones
+ * suaves entre temas. Incluye soporte para preferencias del sistema.
+ */
+
+/* =========================
+   TEMA OSCURO
+   ========================= */
+
+[data-theme="dark"] {
+    /* Colores primarios - Ajustados para mejor contraste en oscuro */
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-primary-light: rgba(59, 130, 246, 0.1);
+    --color-secondary: #9ca3af;
+    --color-secondary-hover: #d1d5db;
+    
+    /* Colores de estado - Más vibrantes en modo oscuro */
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --color-info: #06b6d4;
+    
+    /* Colores de fondo - Escala de grises oscura */
+    --bg-primary: #1f2937;
+    --bg-secondary: #111827;
+    --bg-tertiary: #374151;
+    --bg-accent: #2d3748;
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    
+    /* Colores de texto - Invertidos para mejor legibilidad */
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+    --text-inverse: #1f2937;
+    
+    /* Colores de borde - Más sutiles en modo oscuro */
+    --border-color: #374151;
+    --border-color-light: #4b5563;
+    --border-color-dark: #6b7280;
+    
+    /* Sombras - Más pronunciadas y con transparencia */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+    --shadow-focus: 0 0 0 0.2rem rgba(59, 130, 246, 0.4);
+    
+    /* Estados de conexión - Ajustados para contraste */
+    --status-online: #10b981;
+    --status-away: #f59e0b;
+    --status-busy: #ef4444;
+    --status-offline: #6b7280;
+}
+
+/* =========================
+   TRANSICIONES DE TEMA
+   ========================= */
+
+/* Elementos que deben transicionar suavemente entre temas */
+*,
+*::before,
+*::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: var(--transition-base);
+    transition-timing-function: ease-in-out;
+}
+
+/* Excepciones - elementos que NO deben tener transición de tema */
+.notification,
+.message,
+.spinner,
+input:focus,
+textarea:focus,
+select:focus,
+button:focus,
+.progress-bar,
+.notification-progress-bar {
+    transition-property: transform, opacity, width, height;
+}
+
+/* =========================
+   PREFERENCIA DEL SISTEMA
+   ========================= */
+
+/* Auto-detección del tema del sistema */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        /* Aplicar tema oscuro automáticamente si no hay preferencia establecida */
+        --color-primary: #3b82f6;
+        --color-primary-hover: #2563eb;
+        --color-primary-light: rgba(59, 130, 246, 0.1);
+        --color-secondary: #9ca3af;
+        --color-secondary-hover: #d1d5db;
+        
+        --color-success: #10b981;
+        --color-danger: #ef4444;
+        --color-warning: #f59e0b;
+        --color-info: #06b6d4;
+        
+        --bg-primary: #1f2937;
+        --bg-secondary: #111827;
+        --bg-tertiary: #374151;
+        --bg-accent: #2d3748;
+        --bg-overlay: rgba(0, 0, 0, 0.75);
+        
+        --text-primary: #f9fafb;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+        --text-inverse: #1f2937;
+        
+        --border-color: #374151;
+        --border-color-light: #4b5563;
+        --border-color-dark: #6b7280;
+        
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+        --shadow-focus: 0 0 0 0.2rem rgba(59, 130, 246, 0.4);
+        
+        --status-online: #10b981;
+        --status-away: #f59e0b;
+        --status-busy: #ef4444;
+        --status-offline: #6b7280;
+    }
+}
+
+/* =========================
+   BOTÓN TOGGLE DE TEMA
+   ========================= */
+
+.theme-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle .theme-icon {
+    transition: transform var(--transition-base);
+}
+
+/* Icono de luna (tema claro activo) */
+[data-theme="light"] .theme-toggle .theme-icon::before,
+:root:not([data-theme]) .theme-toggle .theme-icon::before {
+    content: '🌙';
+}
+
+/* Icono de sol (tema oscuro activo) */
+[data-theme="dark"] .theme-toggle .theme-icon::before {
+    content: '☀️';
+}
+
+/* Efecto de rotación al cambiar tema */
+.theme-toggle.switching .theme-icon {
+    transform: rotate(180deg);
+}
+
+/* =========================
+   AJUSTES ESPECÍFICOS POR COMPONENTE
+   ========================= */
+
+/* Login form en tema oscuro */
+[data-theme="dark"] .login-form {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .logo h1 {
+    color: var(--color-primary);
+}
+
+/* Sidebar en tema oscuro */
+[data-theme="dark"] .sidebar {
+    background-color: var(--bg-secondary);
+    border-right-color: var(--border-color);
+}
+
+[data-theme="dark"] .sidebar-header,
+[data-theme="dark"] .sidebar-footer {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color);
+}
+
+/* Chat bubbles en tema oscuro */
+[data-theme="dark"] .message.sent .message-bubble {
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+[data-theme="dark"] .message.received .message-bubble {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Code blocks en tema oscuro */
+[data-theme="dark"] code,
+[data-theme="dark"] pre {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .shortcut-item kbd,
+[data-theme="dark"] .command-item code {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Link previews en tema oscuro */
+[data-theme="dark"] .link-preview {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .preview-image {
+    background-color: var(--bg-primary);
+}
+
+/* Input fields en tema oscuro */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    background-color: var(--bg-primary);
+    border-color: var(--color-primary);
+}
+
+[data-theme="dark"] .chat-input {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .chat-input:focus {
+    background-color: var(--bg-primary);
+}
+
+/* =========================
+   MODO DE ALTO CONTRASTE
+   ========================= */
+
+@media (prefers-contrast: high) {
+    [data-theme="dark"] {
+        --bg-primary: #000000;
+        --bg-secondary: #1a1a1a;
+        --bg-tertiary: #2d2d2d;
+        --text-primary: #ffffff;
+        --border-color: #555555;
+        --border-color-light: #666666;
+        --border-color-dark: #777777;
+    }
+    
+    [data-theme="light"] {
+        --bg-primary: #ffffff;
+        --bg-secondary: #f0f0f0;
+        --bg-tertiary: #e0e0e0;
+        --text-primary: #000000;
+        --border-color: #666666;
+    }
+}
+
+/* =========================
+   ANIMACIONES DE CAMBIO DE TEMA
+   ========================= */
+
+/* Efecto de fade al cambiar tema */
+.theme-switching * {
+    transition-duration: 0.1s !important;
+}
+
+/* Animación del círculo expandiéndose (opcional, para efecto avanzado) */
+@keyframes themeTransition {
+    0% {
+        clip-path: circle(0% at 50% 50%);
+    }
+    100% {
+        clip-path: circle(150% at 50% 50%);
+    }
+}
+
+.theme-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+    animation: themeTransition 0.5s ease-in-out forwards;
+}
+
+[data-theme="dark"] .theme-transition-overlay {
+    background-color: var(--bg-primary);
+}
+
+[data-theme="light"] .theme-transition-overlay {
+    background-color: var(--bg-primary);
+}
+
+/* =========================
+   PERSONALIZACIÓN POR OS
+   ========================= */
+
+/* macOS specific adjustments */
+@supports (-webkit-appearance: none) {
+    [data-theme="dark"] {
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* Windows specific adjustments */
+@media screen and (-ms-high-contrast: active) {
+    [data-theme="dark"] {
+        --bg-primary: ButtonFace;
+        --text-primary: ButtonText;
+        --border-color: ButtonBorder;
+    }
+}
+
+/* =========================
+   REDUCCIÓN DE MOVIMIENTO
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01s !important;
+    }
+    
+    .theme-toggle .theme-icon {
+        transition: none;
+    }
+    
+    .theme-transition-overlay {
+        animation: none;
+        display: none;
+    }
+}
+
+/* =========================
+   IMPRESIÓN
+   ========================= */
+
+@media print {
+    * {
+        color: #000000 !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border-color: #000000 !important;
+    }
+    
+    .theme-toggle {
+        display: none !important;
+    }
+}
+
+/* =========================
+   VARIABLES ADICIONALES POR TEMA
+   ========================= */
+
+/* Variables específicas para componentes complejos */
+[data-theme="dark"] {
+    /* Chat específico */
+    --chat-bubble-sent-bg: var(--color-primary);
+    --chat-bubble-received-bg: var(--bg-tertiary);
+    --chat-input-bg: var(--bg-tertiary);
+    --chat-header-bg: var(--bg-primary);
+    
+    /* Notification específico */
+    --notification-bg: var(--bg-secondary);
+    --notification-border: var(--border-color-dark);
+    
+    /* Sidebar específico */
+    --sidebar-bg: var(--bg-secondary);
+    --sidebar-border: var(--border-color);
+    --sidebar-item-hover: var(--bg-tertiary);
+    
+    /* Modal específico */
+    --modal-bg: var(--bg-primary);
+    --modal-overlay: rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="light"] {
+    /* Mantener variables por defecto definidas en base.css */
+    --chat-bubble-sent-bg: var(--color-primary);
+    --chat-bubble-received-bg: var(--bg-secondary);
+    --chat-input-bg: var(--bg-secondary);
+    --chat-header-bg: var(--bg-primary);
+    
+    --notification-bg: var(--bg-primary);
+    --notification-border: var(--border-color);
+    
+    --sidebar-bg: var(--bg-secondary);
+    --sidebar-border: var(--border-color);
+    --sidebar-item-hover: var(--bg-tertiary);
+    
+    --modal-bg: var(--bg-primary);
+    --modal-overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   TEMA PERSONALIZADO (FUTURO)
+   ========================= */
+
+/* Estructura para permitir temas personalizados en el futuro */
+[data-theme="custom"] {
+    /* Se pueden definir variables personalizadas aquí */
+    /* Por ejemplo, tema azul, verde, púrpura, etc. */
+}
+
+/* Utility classes para forzar colores específicos independientemente del tema */
+.force-light {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+.force-dark {
+    background-color: #1f2937 !important;
+    color: #ffffff !important;
+}
+
+/* Theme-aware utilities */
+.theme-bg-primary { background-color: var(--bg-primary); }
+.theme-bg-secondary { background-color: var(--bg-secondary); }
+.theme-text-primary { color: var(--text-primary); }
+.theme-text-secondary { color: var(--text-secondary); }
+.theme-border { border-color: var(--border-color); }

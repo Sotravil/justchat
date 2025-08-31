@@ -1,0 +1,528 @@
+/**
+ * notifications.css - Sistema de notificaciones tipo "toast"
+ * 
+ * Define los estilos para las notificaciones flash que aparecen en la parte
+ * superior central de la pantalla, con barra de progreso que se drena según
+ * el tiempo restante y animaciones suaves.
+ */
+
+/* =========================
+   CONTENEDOR DE NOTIFICACIONES
+   ========================= */
+
+.notifications-container {
+    position: fixed;
+    top: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    pointer-events: none;
+    max-width: var(--notification-width);
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .notifications-container {
+        top: var(--spacing-md);
+        left: var(--spacing-md);
+        right: var(--spacing-md);
+        max-width: none;
+        transform: none;
+        width: auto;
+    }
+}
+
+/* =========================
+   NOTIFICACIÓN INDIVIDUAL
+   ========================= */
+
+.notification {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    pointer-events: auto;
+    position: relative;
+    transform: translateY(-100px) scale(0.95);
+    opacity: 0;
+    animation: notificationSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    max-width: 100%;
+}
+
+.notification.removing {
+    animation: notificationSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes notificationSlideIn {
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes notificationSlideOut {
+    to {
+        transform: translateY(-50px) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   CONTENIDO DE LA NOTIFICACIÓN
+   ========================= */
+
+.notification-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    position: relative;
+}
+
+.notification-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+.notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    line-height: var(--line-height-tight);
+    font-size: var(--font-size-base);
+}
+
+.notification-message {
+    color: var(--text-secondary);
+    line-height: var(--line-height-base);
+    font-size: var(--font-size-sm);
+    word-break: break-word;
+}
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    flex-shrink: 0;
+}
+
+.notification-close {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--border-radius-sm);
+    background-color: transparent;
+    color: var(--text-muted);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-sm);
+}
+
+.notification-close:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* =========================
+   BARRA DE PROGRESO
+   ========================= */
+
+.notification-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--bg-tertiary);
+    overflow: hidden;
+}
+
+.notification-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+    width: 100%;
+    transform-origin: left;
+    transition: transform linear;
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+}
+
+/* Animation for progress bar drain */
+.notification-progress-bar.draining {
+    animation: progressDrain linear forwards;
+}
+
+@keyframes progressDrain {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* =========================
+   TIPOS DE NOTIFICACIÓN
+   ========================= */
+
+/* Default/Info */
+.notification.info .notification-icon {
+    background-color: var(--color-info);
+}
+
+.notification.info .notification-progress-bar {
+    background: linear-gradient(90deg, var(--color-info), #138496);
+}
+
+/* Success */
+.notification.success .notification-icon {
+    background-color: var(--color-success);
+}
+
+.notification.success .notification-progress-bar {
+    background: linear-gradient(90deg, var(--color-success), #1e7e34);
+}
+
+/* Warning */
+.notification.warning .notification-icon {
+    background-color: var(--color-warning);
+    color: var(--text-primary);
+}
+
+.notification.warning .notification-progress-bar {
+    background: linear-gradient(90deg, var(--color-warning), #d39e00);
+}
+
+/* Error/Danger */
+.notification.error .notification-icon,
+.notification.danger .notification-icon {
+    background-color: var(--color-danger);
+}
+
+.notification.error .notification-progress-bar,
+.notification.danger .notification-progress-bar {
+    background: linear-gradient(90deg, var(--color-danger), #bd2130);
+}
+
+/* Mention notification (special styling) */
+.notification.mention {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--color-primary-light) 100%);
+}
+
+.notification.mention .notification-icon {
+    background-color: var(--color-primary);
+    animation: mentionPulse 2s ease-in-out infinite;
+}
+
+@keyframes mentionPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    }
+}
+
+/* Whisper notification */
+.notification.whisper {
+    border-color: var(--color-secondary);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.notification.whisper .notification-icon {
+    background-color: var(--color-secondary);
+}
+
+.notification.whisper .notification-progress-bar {
+    background: linear-gradient(90deg, var(--color-secondary), #545b62);
+}
+
+/* =========================
+   ICONOS ESPECÍFICOS
+   ========================= */
+
+.notification-icon.icon-message::before {
+    content: '💬';
+}
+
+.notification-icon.icon-mention::before {
+    content: '@';
+    font-weight: var(--font-weight-bold);
+}
+
+.notification-icon.icon-whisper::before {
+    content: '🔒';
+}
+
+.notification-icon.icon-group::before {
+    content: '👥';
+}
+
+.notification-icon.icon-success::before {
+    content: '✓';
+}
+
+.notification-icon.icon-error::before {
+    content: '✕';
+}
+
+.notification-icon.icon-warning::before {
+    content: '⚠';
+}
+
+.notification-icon.icon-info::before {
+    content: 'ℹ';
+}
+
+/* =========================
+   ESTADOS ESPECIALES
+   ========================= */
+
+/* Notificación pausada (hover) */
+.notification:hover .notification-progress-bar {
+    animation-play-state: paused;
+}
+
+/* Notificación muted (visual feedback) */
+.notification.muted {
+    opacity: 0.7;
+    transform: scale(0.95);
+}
+
+.notification.muted .notification-progress-bar {
+    background: linear-gradient(90deg, var(--text-muted), var(--text-secondary));
+}
+
+/* Multiple notifications stacking */
+.notification:nth-child(n+4) {
+    transform: translateY(-100px) scale(0.9);
+    opacity: 0.8;
+}
+
+.notification:nth-child(n+6) {
+    display: none; /* Hide excess notifications */
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 768px) {
+    .notification-content {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+    
+    .notification-icon {
+        width: 20px;
+        height: 20px;
+        font-size: var(--font-size-xs);
+    }
+    
+    .notification-title {
+        font-size: var(--font-size-sm);
+    }
+    
+    .notification-message {
+        font-size: var(--font-size-xs);
+    }
+    
+    .notification-close {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .notifications-container {
+        top: var(--spacing-sm);
+        left: var(--spacing-sm);
+        right: var(--spacing-sm);
+    }
+    
+    .notification-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .notification-title {
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    /* Stack notifications more aggressively on small screens */
+    .notification:nth-child(n+3) {
+        display: none;
+    }
+}
+
+/* =========================
+   ANIMACIONES ADICIONALES
+   ========================= */
+
+/* Bounce effect for important notifications */
+.notification.bounce {
+    animation: notificationBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes notificationBounce {
+    0% {
+        transform: translateY(-100px) scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(10px) scale(1.05);
+        opacity: 0.8;
+    }
+    70% {
+        transform: translateY(-5px) scale(0.98);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Shake effect for errors */
+.notification.shake {
+    animation: notificationShake 0.6s ease-in-out;
+}
+
+@keyframes notificationShake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .notification {
+        animation: notificationFadeIn 0.2s ease-out forwards;
+    }
+    
+    .notification.removing {
+        animation: notificationFadeOut 0.2s ease-out forwards;
+    }
+    
+    .notification.bounce {
+        animation: notificationFadeIn 0.2s ease-out forwards;
+    }
+    
+    .notification.shake {
+        animation: none;
+    }
+    
+    .notification-icon.mention {
+        animation: none;
+    }
+    
+    @keyframes notificationFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes notificationFadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
+    }
+    
+    .notification-progress-bar.draining {
+        animation: none;
+        transition: width linear;
+    }
+}
+
+/* =========================
+   HIGH CONTRAST MODE
+   ========================= */
+
+@media (prefers-contrast: high) {
+    .notification {
+        border-width: 2px;
+        box-shadow: var(--shadow-lg), 0 0 0 1px var(--text-primary);
+    }
+    
+    .notification-icon {
+        border: 2px solid var(--bg-primary);
+    }
+    
+    .notification-progress-bar {
+        height: 4px;
+    }
+}
+
+/* =========================
+   DARK MODE ADJUSTMENTS
+   ========================= */
+
+[data-theme="dark"] .notification {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color-dark);
+    box-shadow: var(--shadow-lg), 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .notification.mention {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(0, 123, 255, 0.1) 100%);
+}
+
+[data-theme="dark"] .notification.whisper {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+}
+
+/* =========================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================= */
+
+.notification[role="alert"] {
+    /* Screen readers will announce these immediately */
+}
+
+.notification[aria-live="polite"] {
+    /* Screen readers will announce when convenient */
+}
+
+/* Focus management for interactive notifications */
+.notification:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* High visibility for important notifications */
+.notification.critical {
+    border: 2px solid var(--color-danger);
+    box-shadow: var(--shadow-lg), 0 0 0 4px rgba(220, 53, 69, 0.2);
+}
+
+.notification.critical .notification-icon {
+    animation: criticalFlash 1s ease-in-out infinite alternate;
+}
+
+@keyframes criticalFlash {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+}
